@@ -1,0 +1,270 @@
+{
+  "name": "speakmd",
+  "displayName": "%displayName%",
+  "description": "%description%",
+  "version": "0.1.0",
+  "publisher": "nar-ran",
+  "author": {
+    "name": "nar-ran",
+    "url": "https://github.com/nar-ran"
+  },
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nar-ran/speakmd.git"
+  },
+  "homepage": "https://github.com/nar-ran/speakmd#readme",
+  "bugs": {
+    "url": "https://github.com/nar-ran/speakmd/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "markdown",
+    "tts",
+    "text-to-speech",
+    "speech",
+    "read aloud",
+    "accessibility",
+    "voice"
+  ],
+  "activationEvents": [
+    "onLanguage:markdown",
+    "onWebviewPanel:markdown.preview"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "speakmd.openPreview",
+        "title": "%cmd.openPreview%",
+        "category": "SpeakMD",
+        "icon": "$(book)"
+      },
+      {
+        "command": "speakmd.readFile",
+        "title": "%cmd.readFile%",
+        "category": "SpeakMD",
+        "icon": "$(play)"
+      },
+      {
+        "command": "speakmd.readFromCursor",
+        "title": "%cmd.readFromCursor%",
+        "category": "SpeakMD",
+        "icon": "$(debug-step-into)"
+      },
+      {
+        "command": "speakmd.readSelection",
+        "title": "%cmd.readSelection%",
+        "category": "SpeakMD",
+        "icon": "$(selection)"
+      },
+      {
+        "command": "speakmd.togglePause",
+        "title": "%cmd.togglePause%",
+        "category": "SpeakMD",
+        "icon": "$(debug-pause)"
+      },
+      {
+        "command": "speakmd.stop",
+        "title": "%cmd.stop%",
+        "category": "SpeakMD",
+        "icon": "$(debug-stop)"
+      },
+      {
+        "command": "speakmd.nextChunk",
+        "title": "%cmd.nextChunk%",
+        "category": "SpeakMD",
+        "icon": "$(chevron-right)"
+      },
+      {
+        "command": "speakmd.previousChunk",
+        "title": "%cmd.previousChunk%",
+        "category": "SpeakMD",
+        "icon": "$(chevron-left)"
+      },
+      {
+        "command": "speakmd.selectEngine",
+        "title": "%cmd.selectEngine%",
+        "category": "SpeakMD",
+        "icon": "$(settings-gear)"
+      },
+      {
+        "command": "speakmd.selectVoice",
+        "title": "%cmd.selectVoice%",
+        "category": "SpeakMD",
+        "icon": "$(unmute)"
+      },
+      {
+        "command": "speakmd.changeSpeed",
+        "title": "%cmd.changeSpeed%",
+        "category": "SpeakMD",
+        "icon": "$(dashboard)"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "speakmd.openPreview",
+          "when": "editorLangId == markdown || activeWebviewPanelId == 'markdown.preview'",
+          "group": "navigation@0"
+        },
+        {
+          "command": "speakmd.readFile",
+          "when": "(editorLangId == markdown || activeWebviewPanelId == 'markdown.preview') && !speakmd.isActive",
+          "group": "navigation@1"
+        },
+        {
+          "command": "speakmd.togglePause",
+          "when": "(editorLangId == markdown || activeWebviewPanelId == 'markdown.preview') && speakmd.isActive",
+          "group": "navigation@1"
+        },
+        {
+          "command": "speakmd.stop",
+          "when": "(editorLangId == markdown || activeWebviewPanelId == 'markdown.preview') && speakmd.isActive",
+          "group": "navigation@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "speakmd.openPreview",
+          "when": "editorLangId == markdown",
+          "group": "speakmd@0"
+        },
+        {
+          "command": "speakmd.readSelection",
+          "when": "editorLangId == markdown && editorHasSelection",
+          "group": "speakmd@1"
+        },
+        {
+          "command": "speakmd.readFromCursor",
+          "when": "editorLangId == markdown",
+          "group": "speakmd@2"
+        },
+        {
+          "command": "speakmd.readFile",
+          "when": "editorLangId == markdown",
+          "group": "speakmd@3"
+        },
+        {
+          "command": "speakmd.selectEngine",
+          "when": "editorLangId == markdown",
+          "group": "speakmd_settings@1"
+        },
+        {
+          "command": "speakmd.selectVoice",
+          "when": "editorLangId == markdown",
+          "group": "speakmd_settings@2"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "speakmd.readFile",
+        "key": "ctrl+alt+r",
+        "mac": "cmd+alt+r",
+        "when": "(editorLangId == markdown || activeWebviewPanelId == 'markdown.preview' || activeWebviewPanelId == 'speakmdPreview') && !speakmd.isActive"
+      },
+      {
+        "command": "speakmd.togglePause",
+        "key": "ctrl+alt+p",
+        "mac": "cmd+alt+p",
+        "when": "speakmd.isActive"
+      },
+      {
+        "command": "speakmd.stop",
+        "key": "ctrl+alt+s",
+        "mac": "cmd+alt+s",
+        "when": "speakmd.isActive"
+      }
+    ],
+    "configuration": {
+      "title": "SpeakMD",
+      "properties": {
+        "speakmd.engine": {
+          "type": "string",
+          "enum": [
+            "native",
+            "edge"
+          ],
+          "enumDescriptions": [
+            "%cfg.engine.native%",
+            "%cfg.engine.edge%"
+          ],
+          "default": "native",
+          "description": "%cfg.engine.desc%"
+        },
+        "speakmd.nativeVoice": {
+          "type": "string",
+          "default": "",
+          "description": "%cfg.nativeVoice.desc%"
+        },
+        "speakmd.edgeVoice": {
+          "type": "string",
+          "default": "es-MX-DaliaNeural",
+          "description": "%cfg.edgeVoice.desc%"
+        },
+        "speakmd.rate": {
+          "type": "number",
+          "default": 1.0,
+          "minimum": 0.5,
+          "maximum": 2.5,
+          "description": "%cfg.rate.desc%"
+        },
+        "speakmd.codeBlockBehavior": {
+          "type": "string",
+          "enum": [
+            "announce",
+            "skip",
+            "read"
+          ],
+          "enumDescriptions": [
+            "%cfg.codeBlock.announce%",
+            "%cfg.codeBlock.skip%",
+            "%cfg.codeBlock.read%"
+          ],
+          "default": "announce",
+          "description": "%cfg.codeBlock.desc%"
+        },
+        "speakmd.readImageAlt": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.readImageAlt.desc%"
+        },
+        "speakmd.highlightActiveLine": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.highlightActiveLine.desc%"
+        },
+        "speakmd.autoScroll": {
+          "type": "boolean",
+          "default": true,
+          "description": "%cfg.autoScroll.desc%"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.js",
+    "watch": "node esbuild.js --watch",
+    "check-types": "tsc --noEmit",
+    "test": "tsc -p tsconfig.test.json && node --test out-test/test/*.test.js",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/markdown-it": "^14.1.2",
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.7.0"
+  },
+  "dependencies": {
+    "markdown-it": "^14.1.1",
+    "msedge-tts": "^2.1.1"
+  }
+}
